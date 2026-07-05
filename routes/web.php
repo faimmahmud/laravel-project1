@@ -4,7 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ProductCatagoryAjaxController;
+// use App\Http\Controllers\ProductCatagoryAjaxController;
 use App\Http\Controllers\FrontendController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,12 +32,12 @@ Route::get('/contact', function () {
 // কন্টাক্ট ও অ্যাপয়েন্টমেন্ট ফরম সাবমিট করার রাউট
 Route::post('/contact/submit', [FrontendController::class, 'submitContact'])->name('contact.submit');
 
-// অল সার্ভিস পেজ রাউট 
+// অল সার্ভিস পেজ রাউট
 Route::get('/services', function () {
     return view('home.service');
 })->name('services.index');
 
-// সার্ভিস ডিটেইলস রাউট 
+// সার্ভিস ডিটেইলস রাউট
 Route::get('/services/{slug}', function () {
     return view('home.service-details');
 })->name('services.show');
@@ -84,7 +84,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // অ্যাডমিন ড্যাশবোর্ড ভিউ রাউট
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 
-    // ড্যাশবোর্ড থেকে রিকোয়েস্ট ডিলিট করার নতুন রাউট (যোগ করা হয়েছে)
+    // ড্যাশবোর্ড থেকে রিকোয়েস্ট ডিলিট করার নতুন রাউট
     Route::delete('/admin/contact/{id}', [AdminController::class, 'destroyContact'])->name('admin.contact.destroy');
 });
 
@@ -108,7 +108,8 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::get('/user/dashboard', [UserController::class, 'dashboard'])->name('user.dashboard');
 
-    Route::post('/product-category/ajax', [ProductCatagoryAjaxController::class, 'handleAjax']);
+    // নিচের Controller project-এ নেই, তাই আপাতত comment করা হয়েছে
+    // Route::post('/product-category/ajax', [ProductCatagoryAjaxController::class, 'handleAjax']);
 });
 
 require __DIR__ . '/auth.php';
